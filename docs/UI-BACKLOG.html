@@ -21,10 +21,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.16.0/dist-cdn/styles/webawesome.css">
 <script type="module" src="https://cdn.jsdelivr.net/npm/@awesome.me/webawesome@3.16.0/dist-cdn/webawesome.loader.js"></script>
 <meta name="bf-source" content="UI-BACKLOG.md">
-<meta name="bf-source-hash" content="4e35b5e9c0fca4957b2b4c6c792b4679575df98a151050f84532300497b6916c">
+<meta name="bf-source-hash" content="8941df69e5cd836ba7b6a7323f285bf2ab0807a4da0350a9d6b085952d5b4a9e">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UI backlog</title>
+<title>UI-BACKLOG.md</title>
 <script>
 // Runs before the first paint, so a dark page never flashes white.
 (function () {
@@ -63,121 +63,69 @@
 </header>
 <nav slot="navigation" id="bf-nav" aria-label="On this page"></nav>
 <main data-route="UI-BACKLOG.md">
-<h1>UI backlog</h1>
-<p>Not in this phase. Kept so this phase&#39;s hooks still fit the shell. The component list stays in <code>UI-COMPONENTS-BACKLOG.md</code>. Other deferred items are in <code>BACKLOG.md</code>.</p>
-<h2>What to check</h2>
-<ul><li>Nothing in this file is in v1.</li><li>Each section is one type: shell, routes, blocks, traceability, diagrams, security, incidents, accessibility, page, components.</li><li>Top priority first steps for UI work, after the current slice is approved, are in <a href="#top-priority">Top priority</a>.</li></ul>
-<h2>Top priority</h2>
-<p>First steps for when UI work starts, after the current slice is approved.</p>
-<h3>UTP-1 Config file per block</h3>
-<p>Note: ONLY IF YOU WANT TO CANCEL THE SPECIFIC BEAUTIFACT FEATURES LIKE STACK INQUERY</p>
+<section class="bf-sec" data-type="sec" data-variant="default" data-route="line-2"><h2>UI backlog</h2><p>Not in this phase. Kept so this phase&#39;s hooks still fit the shell. The component list stays in <code>UI-COMPONENTS-BACKLOG.md</code>. Other deferred items are in <code>BACKLOG.md</code>.</p>
+<wa-callout class="bf-note" variant="brand" data-type="note" data-variant="check"><wa-icon slot="icon" name="list-check"></wa-icon><h4>What to check</h4><ul><li>Nothing in this file is in v1.</li><li>Each section is one type: shell, routes, blocks, traceability, diagrams, security, incidents, accessibility, page, components.</li><li>Top priority first steps for UI work, after the current slice is approved, are in <a href="#top-priority">Top priority</a>.</li></ul></wa-callout>
+<section class="bf-sec" data-type="sec" data-variant="default"><h2>Top priority</h2><p>First steps for when UI work starts, after the current slice is approved.</p>
+<article class="bf-req" data-type="req" data-variant="default"><wa-card><div slot="header" class="bf-req-head"><h3>UTP-1 Config file per block</h3><span class="bf-marks"></span></div><wa-callout class="bf-note" variant="warning" data-type="note" data-variant="warning"><wa-icon slot="icon" name="triangle-exclamation"></wa-icon><p>Note: ONLY IF YOU WANT TO CANCEL THE SPECIFIC BEAUTIFACT FEATURES LIKE STACK INQUERY</p></wa-callout>
 <p>Write one config file per block type. Each file lists the components in <code>UI-COMPONENTS-BACKLOG.md</code> that the type uses as elements.</p>
 <p>Each of those files is importable from the main config file, <code>beautifact/config.json</code>.</p>
-<p>The agent checks block types only in the file for that type, so a hint does not require reading one large config file.</p>
-<h3>UTP-2 Component library dependencies</h3>
-<p>Note: ONLY IF YOU WANT TO CANCEL THE SPECIFIC BEAUTIFACT FEATURES LIKE STACK INQUERY</p>
+<p>The agent checks block types only in the file for that type, so a hint does not require reading one large config file.</p></wa-card></article>
+<article class="bf-req" data-type="req" data-variant="default"><wa-card><div slot="header" class="bf-req-head"><h3>UTP-2 Component library dependencies</h3><span class="bf-marks"></span></div><wa-callout class="bf-note" variant="warning" data-type="note" data-variant="warning"><wa-icon slot="icon" name="triangle-exclamation"></wa-icon><p>Note: ONLY IF YOU WANT TO CANCEL THE SPECIFIC BEAUTIFACT FEATURES LIKE STACK INQUERY</p></wa-callout>
 <p>Put the component libraries in a dependency list. Include only libraries that work in vanilla JS. Leave out React, Angular, and any other big framework.</p>
 <p>Candidates taken from the example column in <code>UI-COMPONENTS-BACKLOG.md</code>. A library stays on the list only when it can be used from vanilla JS. These names are candidates, not chosen packages.</p>
 <p>&gt; <strong>First UI kit/config choice (after <code>004-themes</code>):</strong> Web Awesome — <code>https://webawesome.com/docs/components/</code>.</p>
 <ul><li>UTP-2.1 Shoelace</li><li>UTP-2.2 GOV.UK Frontend</li><li>UTP-2.3 Carbon web components and Carbon styles</li><li>UTP-2.4 Carbon Charts, the vanilla package</li><li>UTP-2.5 Primer CSS</li><li>UTP-2.6 Material Web</li><li>UTP-2.7 Octicons</li><li>UTP-2.8 Carbon pictograms</li><li>UTP-2.9 Mermaid</li><li>UTP-2.10 svg-pan-zoom</li><li>UTP-2.11 DOMPurify</li><li>UTP-2.12 dagre</li><li>UTP-2.13 elkjs</li><li>UTP-2.14 Cytoscape.js</li><li>UTP-2.15 D3</li><li>UTP-2.16 Chart.js</li><li>UTP-2.17 Vega-Lite</li><li>UTP-2.18 LeaderLine</li><li>UTP-2.19 diff2html</li><li>UTP-2.20 json-viewer</li><li>UTP-2.21 Shiki</li><li>UTP-2.22 Prism</li><li>UTP-2.23 highlight.js</li><li>UTP-2.24 Tufte CSS</li><li>UTP-2.25 KaTeX</li><li>UTP-2.26 Frappe Gantt</li><li>UTP-2.27 Atlassian Pragmatic drag and drop</li></ul>
-<p>Left off because they need React or another big framework: Ant Design, Polaris, MUI, Radix UI, shadcn, React Flow, Tremor, cmdk, and the Atlassian Design System React components.</p>
-<h3>UTP-3 Install UI dependencies</h3>
-<p>The setup script installs the listed dependencies in the beautifact folder. <a href="#ulb-1-nested-package">Nested package</a> already records <code>beautifact/package.json</code>, the install under <code>beautifact/</code>, and the <code>bf init</code> question that asks whether to install them.</p>
-<h3>UTP-4 Per block element distinction</h3>
-<p>Discuss with the agent about an option for per block element distinction. Maybe add a hint per element. Not decided.</p>
-<h3>UTP-5 Graphics and diagram rules</h3>
-<p>Check the rules about graphics, diagrams, and the like in https://github.com/DaveFellow/beautifact, including <code>skills/beautifact/SKILL.md</code>, <code>skills/beautifact/references/diagrams-mermaid.md</code>, <code>skills/beautifact/references/diagrams-ascii.md</code>, and the diagram examples under <code>skills/beautifact/references/</code>.</p>
-<p>This new beautifact should also add these diagrams, graphics, and similar elements where they fit, following those rules. Use this version&#39;s resources, such as Mermaid and other resources that may be added later. Mermaid may be the only one used at first.</p>
-<h2>Shell</h2>
-<h3>USH-1 Side menu</h3>
-<p>A shell holds a side menu. On a small screen the menu collapses. Each file is a top-level item, and each item opens a foldable submenu of that document&#39;s sections.</p>
-<h3>USH-2 Framework</h3>
-<p>A framework creates the UI elements. The shell is part of that framework, not a separate page.</p>
-<h2>Routes</h2>
-<h3>URT-1 Section route</h3>
-<p>A section is a route and shows only that section, not the rest of the file.</p>
-<h3>URT-2 Section layout</h3>
-<p>The AI lays out each section with the components available to it, including graphics, diagrams, and columns.</p>
-<h3>RF-43</h3>
-<p>Browser find reaches hidden routes (<code>hidden=&quot;until-found&quot;</code>).</p>
-<h3>RNF-10</h3>
-<p>Hidden routes cost no layout; long routes use <code>content-visibility: auto</code>.</p>
-<h3>URT-3 Later route criteria</h3>
-<p>Popover on a hidden block, deep link opens its route.</p>
-<h2>Blocks</h2>
-<h3>UBL-1 Kept value</h3>
-<p>A checkbox, an <code>ac</code>, or a similar block keeps its changed value.</p>
-<h3>UBL-2 Block diff</h3>
-<ul><li>UBL-2.1 A block changed in the latest update is marked.</li><li>UBL-2.2 The user can open the diff of one block.</li></ul>
-<h3>RF-36</h3>
-<p>Subsections (nested blocks) are collapsible.</p>
-<h3>RF-38</h3>
-<p>Hovering or tapping a reference shows the target block in a popover, even if its route is hidden; &quot;Open&quot; routes to it.</p>
-<h3>UBL-3 Inquery</h3>
-<p>Each block, and each list item in a block, has an &quot;Inquery&quot; option. It opens a textarea with two buttons, &quot;Stack question&quot; and &quot;Ask right now&quot;.</p>
-<ul><li>UBL-3.1 &quot;Stack question&quot; adds the text to a prompt that is sent later, when the user chooses to send the stacked inqueries.</li><li>UBL-3.2 &quot;Ask right now&quot; sends that textarea&#39;s message to the agent immediately.</li><li>UBL-3.3 If the element already has a stacked question, opening &quot;Inquery&quot; shows that message with the two buttons.</li><li>UBL-3.4 Clicking &quot;Stack question&quot; again does nothing while the field still holds text.</li><li>UBL-3.5 Clearing the field removes that element&#39;s stacked question.</li></ul>
-<h3>UBL-4 Stacked inqueries</h3>
-<p>There is a section of stacked inqueries.</p>
+<p>Left off because they need React or another big framework: Ant Design, Polaris, MUI, Radix UI, shadcn, React Flow, Tremor, cmdk, and the Atlassian Design System React components.</p></wa-card></article>
+<article class="bf-req" data-type="req" data-variant="default"><wa-card><div slot="header" class="bf-req-head"><h3>UTP-3 Install UI dependencies</h3><span class="bf-marks"></span></div><p>The setup script installs the listed dependencies in the beautifact folder. <a href="#ulb-1-nested-package">Nested package</a> already records <code>beautifact/package.json</code>, the install under <code>beautifact/</code>, and the <code>bf init</code> question that asks whether to install them.</p></wa-card></article>
+<article class="bf-req" data-type="req" data-variant="default"><wa-card><div slot="header" class="bf-req-head"><h3>UTP-4 Per block element distinction</h3><span class="bf-marks"></span></div><p>Discuss with the agent about an option for per block element distinction. Maybe add a hint per element. Not decided.</p></wa-card></article>
+<article class="bf-req" data-type="req" data-variant="default"><wa-card><div slot="header" class="bf-req-head"><h3>UTP-5 Graphics and diagram rules</h3><span class="bf-marks"></span></div><p>Check the rules about graphics, diagrams, and the like in https://github.com/DaveFellow/beautifact, including <code>skills/beautifact/SKILL.md</code>, <code>skills/beautifact/references/diagrams-mermaid.md</code>, <code>skills/beautifact/references/diagrams-ascii.md</code>, and the diagram examples under <code>skills/beautifact/references/</code>.</p>
+<p>This new beautifact should also add these diagrams, graphics, and similar elements where they fit, following those rules. Use this version&#39;s resources, such as Mermaid and other resources that may be added later. Mermaid may be the only one used at first.</p></wa-card></article></section>
+<section class="bf-sec" data-type="sec" data-variant="default"><h2>Shell</h2><article class="bf-req" data-type="req" data-variant="default"><wa-card><div slot="header" class="bf-req-head"><h3>USH-1 Side menu</h3><span class="bf-marks"></span></div><p>A shell holds a side menu. On a small screen the menu collapses. Each file is a top-level item, and each item opens a foldable submenu of that document&#39;s sections.</p></wa-card></article>
+<article class="bf-req" data-type="req" data-variant="default"><wa-card><div slot="header" class="bf-req-head"><h3>USH-2 Framework</h3><span class="bf-marks"></span></div><p>A framework creates the UI elements. The shell is part of that framework, not a separate page.</p></wa-card></article></section>
+<section class="bf-sec" data-type="sec" data-variant="default"><h2>Routes</h2><article class="bf-req" data-type="req" data-variant="default"><wa-card><div slot="header" class="bf-req-head"><h3>URT-1 Section route</h3><span class="bf-marks"></span></div><p>A section is a route and shows only that section, not the rest of the file.</p></wa-card></article>
+<article class="bf-req" data-type="req" data-variant="default"><wa-card><div slot="header" class="bf-req-head"><h3>URT-2 Section layout</h3><span class="bf-marks"></span></div><p>The AI lays out each section with the components available to it, including graphics, diagrams, and columns.</p></wa-card></article>
+<article class="bf-req bf-compact" data-type="req" data-variant="compact"><div class="bf-req-head"><h3>RF-43</h3><span class="bf-marks"></span></div><p>Browser find reaches hidden routes (<code>hidden=&quot;until-found&quot;</code>).</p></article>
+<article class="bf-req bf-compact" data-type="req" data-variant="compact"><div class="bf-req-head"><h3>RNF-10</h3><span class="bf-marks"></span></div><p>Hidden routes cost no layout; long routes use <code>content-visibility: auto</code>.</p></article>
+<article class="bf-req bf-compact" data-type="req" data-variant="compact"><div class="bf-req-head"><h3>URT-3 Later route criteria</h3><span class="bf-marks"></span></div><p>Popover on a hidden block, deep link opens its route.</p></article></section>
+<section class="bf-sec" data-type="sec" data-variant="default"><h2>Blocks</h2><article class="bf-req" data-type="req" data-variant="fold"><wa-details><span slot="summary" class="bf-req-head"><span class="bf-fold-title" role="heading" aria-level="3">UBL-1 Kept value</span><span class="bf-marks"></span></span><p>A checkbox, an <code>ac</code>, or a similar block keeps its changed value.</p></wa-details></article>
+<article class="bf-req" data-type="req" data-variant="fold"><wa-details><span slot="summary" class="bf-req-head"><span class="bf-fold-title" role="heading" aria-level="3">UBL-2 Block diff</span><span class="bf-marks"></span></span><ul><li>UBL-2.1 A block changed in the latest update is marked.</li><li>UBL-2.2 The user can open the diff of one block.</li></ul></wa-details></article>
+<article class="bf-req" data-type="req" data-variant="fold"><wa-details><span slot="summary" class="bf-req-head"><span class="bf-fold-title" role="heading" aria-level="3">RF-36</span><span class="bf-marks"></span></span><p>Subsections (nested blocks) are collapsible.</p></wa-details></article>
+<article class="bf-req" data-type="req" data-variant="fold"><wa-details><span slot="summary" class="bf-req-head"><span class="bf-fold-title" role="heading" aria-level="3">RF-38</span><span class="bf-marks"></span></span><p>Hovering or tapping a reference shows the target block in a popover, even if its route is hidden; &quot;Open&quot; routes to it.</p></wa-details></article>
+<article class="bf-req" data-type="req" data-variant="fold"><wa-details><span slot="summary" class="bf-req-head"><span class="bf-fold-title" role="heading" aria-level="3">UBL-3 Inquery</span><span class="bf-marks"></span></span><p>Each block, and each list item in a block, has an &quot;Inquery&quot; option. It opens a textarea with two buttons, &quot;Stack question&quot; and &quot;Ask right now&quot;.</p>
+<ul><li>UBL-3.1 &quot;Stack question&quot; adds the text to a prompt that is sent later, when the user chooses to send the stacked inqueries.</li><li>UBL-3.2 &quot;Ask right now&quot; sends that textarea&#39;s message to the agent immediately.</li><li>UBL-3.3 If the element already has a stacked question, opening &quot;Inquery&quot; shows that message with the two buttons.</li><li>UBL-3.4 Clicking &quot;Stack question&quot; again does nothing while the field still holds text.</li><li>UBL-3.5 Clearing the field removes that element&#39;s stacked question.</li></ul></wa-details></article>
+<article class="bf-req" data-type="req" data-variant="fold"><wa-details><span slot="summary" class="bf-req-head"><span class="bf-fold-title" role="heading" aria-level="3">UBL-4 Stacked inqueries</span><span class="bf-marks"></span></span><p>There is a section of stacked inqueries.</p>
 <p>If an inquery was stacked and the artifacts were updated before the inqueries are sent from the UI:</p>
-<ul><li>UBL-4.1 If the element was deleted, delete the inquery.</li><li>UBL-4.2 If the element was updated, show a warning saying &quot;the inquery might be outdated&quot;, and lower the opacity a little so the user can know what to check.</li></ul>
-<h3>UBL-5 MCP server</h3>
-<p>Add an MCP server so messages can be sent to the agent from the UI. If possible, the message should be sent to the currently open chat, so the conversation keeps a single thread in the orchestrator.</p>
-<h3>UBL-6 Element approval</h3>
-<p>Each element in a block can be clicked to be checked as approved. An approved element shows a visual indication of that state. The approved state is stored persistently. Persistence is optional.</p>
-<h3>UBL-7 Element options</h3>
-<p>When a block or an element is clicked, options such as Inquery and the other options appear in a floating element, a sidebar, or a tray. The options show per block and per element.</p>
+<ul><li>UBL-4.1 If the element was deleted, delete the inquery.</li><li>UBL-4.2 If the element was updated, show a warning saying &quot;the inquery might be outdated&quot;, and lower the opacity a little so the user can know what to check.</li></ul></wa-details></article>
+<article class="bf-req" data-type="req" data-variant="fold"><wa-details><span slot="summary" class="bf-req-head"><span class="bf-fold-title" role="heading" aria-level="3">UBL-5 MCP server</span><span class="bf-marks"></span></span><p>Add an MCP server so messages can be sent to the agent from the UI. If possible, the message should be sent to the currently open chat, so the conversation keeps a single thread in the orchestrator.</p></wa-details></article>
+<article class="bf-req" data-type="req" data-variant="fold"><wa-details><span slot="summary" class="bf-req-head"><span class="bf-fold-title" role="heading" aria-level="3">UBL-6 Element approval</span><span class="bf-marks"></span></span><p>Each element in a block can be clicked to be checked as approved. An approved element shows a visual indication of that state. The approved state is stored persistently. Persistence is optional.</p></wa-details></article>
+<article class="bf-req" data-type="req" data-variant="fold"><wa-details><span slot="summary" class="bf-req-head"><span class="bf-fold-title" role="heading" aria-level="3">UBL-7 Element options</span><span class="bf-marks"></span></span><p>When a block or an element is clicked, options such as Inquery and the other options appear in a floating element, a sidebar, or a tray. The options show per block and per element.</p>
 <p>The floating element also has a diff view, or a &quot;show diff&quot; button. The diff is for that block or element only, not for the whole document.</p>
-<p>The floating window can show from a button per block if no per element id is possible.</p>
-<h2>Traceability</h2>
-<h3>RF-39</h3>
-<p>Traceability matrix (requirement ──▶ task ──▶ test) with gaps flagged.</p>
-<h3>RF-40</h3>
-<p>Live task progress.</p>
-<h3>RF-41</h3>
-<p>Version picker with diff view.</p>
-<h3>RF-42</h3>
-<p>Print shows everything expanded.</p>
-<h2>Diagrams</h2>
-<h3>RF-44</h3>
-<p>Diagram rendering (Mermaid or vector), at build time or in the browser.</p>
-<h3>UDG-1 Diagram node reference</h3>
-<p>A node that names a block ID could open that block&#39;s popover (RF-38). No rule covers it yet (<code>DF-5</code>).</p>
-<h2>Security</h2>
-<h3>USC-1 External request audit</h3>
-<p>Component scripts may open modals, change the route, and make requests, so a sandboxed frame is not an option. An automated audit lists the requests to external URLs found in each component when a doc&#39;s HTML is opened the first time. Each detected URL is compared with a URL trust JSON. A URL not in it is added to the trust list. The user can later move a URL from the trust list to a block list. Risks:</p>
-<ul><li>USC-1.1 ⚠️ A static scan finds only URLs written in the code. A script that builds the URL at runtime, hides it, or loads another script from a URL shows only the loader.</li><li>USC-1.2 ⚠️ Adding an unseen URL to the trust list trusts it by default. Suggested: an unseen URL starts pending and blocked, and becomes trusted only when the user accepts it. The block list is the user&#39;s override.</li><li>USC-1.3 ⚠️ Requests that are not <code>fetch</code>: image or CSS <code>url()</code> addresses that carry data, <code>sendBeacon</code>, form submits, WebSockets, and <code>import()</code>.</li></ul>
-<h3>USC-2 Connection warning</h3>
-<p>The first time a user opens a component that tries to connect to an external URL (<code>fetch</code> or any script), a modal shows each URL and lets the user accept the risk before the elements render. Until the user accepts, the component&#39;s requests are blocked. If the user rejects, they can accept manually in the config JSON. Blocking could work per request. Risks:</p>
-<ul><li>USC-2.1 ⚠️ Blocking at request time catches runtime-built URLs, so it is the main control and the audit is the helper.</li><li>USC-2.2 ⚠️ The browser can enforce it: the page can carry a Content-Security-Policy generated from the trust list (<code>connect-src</code>, <code>img-src</code>, <code>script-src</code>), so a blocked request fails without scanning.</li><li>USC-2.3 ⚠️ A sandboxed frame is not an option, because components must open modals and change the route; so blocking and the trust list are the only isolation.</li><li>USC-2.4 ⚠️ The prompt only protects the user if it shows every URL before anything renders and fails closed when the user dismisses it.</li></ul>
-<h2>Incidents</h2>
-<h3>UIN-1 Incidents report</h3>
-<p>Today build issues, warnings, and errors go only to the command&#39;s printed report and to <code>beautifact/build.log</code>. <code>bf hook</code> is silent, so a build an agent triggers shows the person nothing. A UI page lists them so the person can consult them. A critical security error shows a toast or highlights the page&#39;s menu link. Risks:</p>
-<ul><li>UIN-1.1 ⚠️ The page reads what the build recorded. If the build stops before it writes the log, the page shows nothing new.</li><li>UIN-1.2 ⚠️ A toast alone is easy to miss or dismiss. The highlight stays until the person opens the page.</li></ul>
-<h3>UIN-2 Build finished</h3>
-<p>Notification and sound for when the beautifact build process finishes.</p>
-<h2>Accessibility</h2>
-<h3>RNF-09</h3>
-<p>Keyboard-operable, ARIA on collapsibles, WCAG 2.2 AA contrast.</p>
-<h2>Page</h2>
-<h3>RF-45</h3>
-<p>A stale page (Manual mode) shows an &quot;outdated&quot; note.</p>
-<h3>UPG-1 Hot reload</h3>
-<p>The UI has a hot reload system. A modified element or block is pointed out as updated with a visual cue, such as an outline and an &quot;UPDATED&quot; text somewhere on it.</p>
+<p>The floating window can show from a button per block if no per element id is possible.</p></wa-details></article></section>
+<section class="bf-sec" data-type="sec" data-variant="default"><h2>Traceability</h2><article class="bf-req bf-compact" data-type="req" data-variant="compact"><div class="bf-req-head"><h3>RF-39</h3><span class="bf-marks"></span></div><p>Traceability matrix (requirement ──▶ task ──▶ test) with gaps flagged.</p></article>
+<article class="bf-req bf-compact" data-type="req" data-variant="compact"><div class="bf-req-head"><h3>RF-40</h3><span class="bf-marks"></span></div><p>Live task progress.</p></article>
+<article class="bf-req bf-compact" data-type="req" data-variant="compact"><div class="bf-req-head"><h3>RF-41</h3><span class="bf-marks"></span></div><p>Version picker with diff view.</p></article>
+<article class="bf-req bf-compact" data-type="req" data-variant="compact"><div class="bf-req-head"><h3>RF-42</h3><span class="bf-marks"></span></div><p>Print shows everything expanded.</p></article></section>
+<section class="bf-sec" data-type="sec" data-variant="default"><h2>Diagrams</h2><article class="bf-req bf-compact" data-type="req" data-variant="compact"><div class="bf-req-head"><h3>RF-44</h3><span class="bf-marks"></span></div><p>Diagram rendering (Mermaid or vector), at build time or in the browser.</p></article>
+<article class="bf-req" data-type="req" data-variant="default"><wa-card><div slot="header" class="bf-req-head"><h3>UDG-1 Diagram node reference</h3><span class="bf-marks"></span></div><p>A node that names a block ID could open that block&#39;s popover (RF-38). No rule covers it yet (<code>DF-5</code>).</p></wa-card></article></section>
+<section class="bf-sec" data-type="sec" data-variant="default"><h2>Security</h2><article class="bf-req bf-security" data-type="req" data-variant="security"><wa-card><div slot="header" class="bf-req-head"><wa-icon name="shield-halved" label="Security"></wa-icon><h3>USC-1 External request audit</h3><span class="bf-marks"></span></div><p>Component scripts may open modals, change the route, and make requests, so a sandboxed frame is not an option. An automated audit lists the requests to external URLs found in each component when a doc&#39;s HTML is opened the first time. Each detected URL is compared with a URL trust JSON. A URL not in it is added to the trust list. The user can later move a URL from the trust list to a block list. Risks:</p>
+<section class="bf-risks" data-type="risk" data-variant="default"><wa-callout variant="warning" appearance="outlined" data-item><wa-icon slot="icon" name="triangle-exclamation"></wa-icon><strong class="bf-label"></strong><div class="bf-body">USC-1.1 ⚠️ A static scan finds only URLs written in the code. A script that builds the URL at runtime, hides it, or loads another script from a URL shows only the loader.</div></wa-callout><wa-callout variant="warning" appearance="outlined" data-item><wa-icon slot="icon" name="triangle-exclamation"></wa-icon><strong class="bf-label"></strong><div class="bf-body">USC-1.2 ⚠️ Adding an unseen URL to the trust list trusts it by default. Suggested: an unseen URL starts pending and blocked, and becomes trusted only when the user accepts it. The block list is the user&#39;s override.</div></wa-callout><wa-callout variant="warning" appearance="outlined" data-item><wa-icon slot="icon" name="triangle-exclamation"></wa-icon><strong class="bf-label"></strong><div class="bf-body">USC-1.3 ⚠️ Requests that are not <code>fetch</code>: image or CSS <code>url()</code> addresses that carry data, <code>sendBeacon</code>, form submits, WebSockets, and <code>import()</code>.</div></wa-callout></section></wa-card></article>
+<article class="bf-req bf-security" data-type="req" data-variant="security"><wa-card><div slot="header" class="bf-req-head"><wa-icon name="shield-halved" label="Security"></wa-icon><h3>USC-2 Connection warning</h3><span class="bf-marks"></span></div><p>The first time a user opens a component that tries to connect to an external URL (<code>fetch</code> or any script), a modal shows each URL and lets the user accept the risk before the elements render. Until the user accepts, the component&#39;s requests are blocked. If the user rejects, they can accept manually in the config JSON. Blocking could work per request. Risks:</p>
+<section class="bf-risks" data-type="risk" data-variant="default"><wa-callout variant="warning" appearance="outlined" data-item><wa-icon slot="icon" name="triangle-exclamation"></wa-icon><strong class="bf-label"></strong><div class="bf-body">USC-2.1 ⚠️ Blocking at request time catches runtime-built URLs, so it is the main control and the audit is the helper.</div></wa-callout><wa-callout variant="warning" appearance="outlined" data-item><wa-icon slot="icon" name="triangle-exclamation"></wa-icon><strong class="bf-label"></strong><div class="bf-body">USC-2.2 ⚠️ The browser can enforce it: the page can carry a Content-Security-Policy generated from the trust list (<code>connect-src</code>, <code>img-src</code>, <code>script-src</code>), so a blocked request fails without scanning.</div></wa-callout><wa-callout variant="warning" appearance="outlined" data-item><wa-icon slot="icon" name="triangle-exclamation"></wa-icon><strong class="bf-label"></strong><div class="bf-body">USC-2.3 ⚠️ A sandboxed frame is not an option, because components must open modals and change the route; so blocking and the trust list are the only isolation.</div></wa-callout><wa-callout variant="warning" appearance="outlined" data-item><wa-icon slot="icon" name="triangle-exclamation"></wa-icon><strong class="bf-label"></strong><div class="bf-body">USC-2.4 ⚠️ The prompt only protects the user if it shows every URL before anything renders and fails closed when the user dismisses it.</div></wa-callout></section></wa-card></article></section>
+<section class="bf-sec" data-type="sec" data-variant="default"><h2>Incidents</h2><article class="bf-req" data-type="req" data-variant="default"><wa-card><div slot="header" class="bf-req-head"><h3>UIN-1 Incidents report</h3><span class="bf-marks"></span></div><p>Today build issues, warnings, and errors go only to the command&#39;s printed report and to <code>beautifact/build.log</code>. <code>bf hook</code> is silent, so a build an agent triggers shows the person nothing. A UI page lists them so the person can consult them. A critical security error shows a toast or highlights the page&#39;s menu link. Risks:</p>
+<section class="bf-risks" data-type="risk" data-variant="default"><wa-callout variant="warning" appearance="outlined" data-item><wa-icon slot="icon" name="triangle-exclamation"></wa-icon><strong class="bf-label"></strong><div class="bf-body">UIN-1.1 ⚠️ The page reads what the build recorded. If the build stops before it writes the log, the page shows nothing new.</div></wa-callout><wa-callout variant="warning" appearance="outlined" data-item><wa-icon slot="icon" name="triangle-exclamation"></wa-icon><strong class="bf-label"></strong><div class="bf-body">UIN-1.2 ⚠️ A toast alone is easy to miss or dismiss. The highlight stays until the person opens the page.</div></wa-callout></section></wa-card></article>
+<article class="bf-req bf-compact" data-type="req" data-variant="compact"><div class="bf-req-head"><h3>UIN-2 Build finished</h3><span class="bf-marks"></span></div><p>Notification and sound for when the beautifact build process finishes.</p></article></section>
+<section class="bf-sec" data-type="sec" data-variant="default"><h2>Accessibility</h2><article class="bf-req bf-compact" data-type="req" data-variant="compact"><div class="bf-req-head"><h3>RNF-09</h3><span class="bf-marks"></span></div><p>Keyboard-operable, ARIA on collapsibles, WCAG 2.2 AA contrast.</p></article></section>
+<section class="bf-sec" data-type="sec" data-variant="default"><h2>Page</h2><article class="bf-req bf-compact" data-type="req" data-variant="compact"><div class="bf-req-head"><h3>RF-45</h3><span class="bf-marks"></span></div><p>A stale page (Manual mode) shows an &quot;outdated&quot; note.</p></article>
+<article class="bf-req" data-type="req" data-variant="default"><wa-card><div slot="header" class="bf-req-head"><h3>UPG-1 Hot reload</h3><span class="bf-marks"></span></div><p>The UI has a hot reload system. A modified element or block is pointed out as updated with a visual cue, such as an outline and an &quot;UPDATED&quot; text somewhere on it.</p>
 <p>If the document updates again and that element or block was not updated, the cue is removed. Only the elements or blocks updated in the latest change keep the cue.</p>
-<p>The side menu also shows an &quot;Updated!&quot; text, and it works the same way: it stays only for the latest update, and it is removed when a later update does not change that item.</p>
-<h3>UPG-2 Beautifact server</h3>
-<p>MAYBE add a beautifact server so hot reload works well. When this is taken up, ask the agent to provide suggestions.</p>
-<h3>UPG-3 Page HTML</h3>
-<p>The tool does not check the HTML validity of a page. For example, a section typed with a list tag holds its own heading (<code>&lt;ol&gt;&lt;h3&gt;Tasks&lt;/h3&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ol&gt;</code>). Designers and UI developers decide whether they care and handle it themselves.</p>
-<h2>UI libraries</h2>
-<h3>ULB-1 Nested package</h3>
-<p>The later UI libraries live in <code>beautifact/package.json</code>, with their own lockfile and <code>beautifact/node_modules/</code>. They stay off the host project&#39;s <code>package.json</code> and out of the host <code>node_modules/</code>. This works for a Node or web project and for a project with no <code>package.json</code>, such as Python or .NET. beautifact still needs Node to run.</p>
+<p>The side menu also shows an &quot;Updated!&quot; text, and it works the same way: it stays only for the latest update, and it is removed when a later update does not change that item.</p></wa-card></article>
+<article class="bf-req" data-type="req" data-variant="default"><wa-card><div slot="header" class="bf-req-head"><h3>UPG-2 Beautifact server</h3><span class="bf-marks"></span></div><p>MAYBE add a beautifact server so hot reload works well. When this is taken up, ask the agent to provide suggestions.</p></wa-card></article>
+<article class="bf-req" data-type="req" data-variant="default"><wa-card><div slot="header" class="bf-req-head"><h3>UPG-3 Page HTML</h3><span class="bf-marks"></span></div><p>The tool does not check the HTML validity of a page. For example, a section typed with a list tag holds its own heading (<code>&lt;ol&gt;&lt;h3&gt;Tasks&lt;/h3&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ol&gt;</code>). Designers and UI developers decide whether they care and handle it themselves.</p></wa-card></article></section>
+<section class="bf-sec" data-type="sec" data-variant="default"><h2>UI libraries</h2><article class="bf-req" data-type="req" data-variant="default"><wa-card><div slot="header" class="bf-req-head"><h3>ULB-1 Nested package</h3><span class="bf-marks"></span></div><p>The later UI libraries live in <code>beautifact/package.json</code>, with their own lockfile and <code>beautifact/node_modules/</code>. They stay off the host project&#39;s <code>package.json</code> and out of the host <code>node_modules/</code>. This works for a Node or web project and for a project with no <code>package.json</code>, such as Python or .NET. beautifact still needs Node to run.</p>
 <p><code>bf init</code> asks whether to install those dependencies. Yes runs the install from that <code>package.json</code>. No leaves them uninstalled and prints the command to run later, <code>npm install --prefix beautifact</code>. <code>--yes</code> skips the question, leaves them uninstalled, and prints the same command.</p>
-<p>The pages load the installed files from under <code>beautifact/</code>. The host app does not import them.</p>
-<h2>Components</h2>
-<h3>RF-46</h3>
-<p>Component skill. Whoever codes a component, a person or an AI, gets this as a skill and as documentation. A variant event has <code>name</code>, <code>on</code>, and <code>call</code>. A child function has no trigger. The parser writes <code>data-on</code> and <code>data-call</code> on the block, and <code>data-part</code> and <code>data-fn</code> on the child. The author adds the function body to the shared script. The Markdown hint only names the event.</p>
-<p><code>UI-COMPONENTS-BACKLOG.md</code> lists the proposed component for each use of a block.</p>
+<p>The pages load the installed files from under <code>beautifact/</code>. The host app does not import them.</p></wa-card></article></section>
+<section class="bf-sec" data-type="sec" data-variant="default"><h2>Components</h2><article class="bf-req" data-type="req" data-variant="default"><wa-card><div slot="header" class="bf-req-head"><h3>RF-46</h3><span class="bf-marks"></span></div><p>Component skill. Whoever codes a component, a person or an AI, gets this as a skill and as documentation. A variant event has <code>name</code>, <code>on</code>, and <code>call</code>. A child function has no trigger. The parser writes <code>data-on</code> and <code>data-call</code> on the block, and <code>data-part</code> and <code>data-fn</code> on the child. The author adds the function body to the shared script. The Markdown hint only names the event.</p>
+<p><code>UI-COMPONENTS-BACKLOG.md</code> lists the proposed component for each use of a block.</p></wa-card></article></section></section>
 </main>
 <script type="application/json" id="bf-index">{}</script>
 
