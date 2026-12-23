@@ -1,3 +1,4 @@
-# beautifact backlog pages
+# beautifact backlogs
 
-Built pages of the beautifact backlogs.
+- [Backlog](BACKLOG.md)
+- [UI backlog](UI-BACKLOG.md)
