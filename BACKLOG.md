@@ -7,56 +7,10 @@ Not in v1. Moved from `specs.md`. UI items are in `UI-BACKLOG.md`. Decided behav
 <!-- bf:note/check -->
 
 - Not decided: whether an SDD framework is worth using, a `history` cap in `beautifact/config.json`, and the format of the history redesign (fewer files). A one-file-per-block layout is sketched under the first.
-- RF-51 drops the rule that an `ac` block needs one When and at least one Then.
-- A type can add field labels beside Given, When, Then, And, and But, and can leave any of those five out.
-- The kit terminal prints the fix arrow as `→`, or `->` when `→` cannot be shown. A69–A72 keep the caret form.
 - A named check in `beautifact/config.json` can be turned off. Unnamed checks stay as they are in v1.
-- **Top priority:** full web components support is planned in change `004-themes`.
-
-## Top priority
-<!-- bf:sec -->
-
-### TP-1 Full web components config support
-<!-- bf:sec/fold -->
-
-**Dropped:** replaced by change `004-themes`, where theme templates render every block.
-
-`beautifact/config.json` must support any third-party web component library (for example Web Awesome), with no library built into the tool. Redesign the config, the hint grammar, or the renderer if needed. This is the next change after `001-beautifact-v1` is archived.
-
-**First step for the agent:** before proposing anything, report to the user:
-
-- TP-1.1 **What works today** toward this goal, with file and line references.
-- TP-1.2 **What is missing** to make it possible, and what each gap blocks.
-- TP-1.3 **What must be redesigned** rather than extended, and why.
-
-Then plan the change with the user.
-
-**Known so far (2026-12-12), to verify, not to trust:**
-
-- TP-1.4 A type's `tag` can be any custom element, such as `wa-card` (`src/config.ts`, `TAG`).
-- TP-1.5 Modifiers become classes only. There is no `slot` attribute and no other attribute (`src/render.ts`, `renderBlock`).
-- TP-1.6 Content lands in source order. Nothing places a heading, paragraph, or list item in a named slot.
-- TP-1.7 Likely needs:
-  - TP-1.7.1 slots, with config defaults plus a hint for exceptions (`>` is taken by «builds» citations)
-  - TP-1.7.2 fixed attributes from modifiers, such as `variant="danger"`
-  - TP-1.7.3 attributes filled from the block's own text, such as `label` on a checkbox
-  - TP-1.7.4 item tags, so each list item becomes one component, with pairs such as `wa-tab` plus `wa-tab-panel`
-  - TP-1.7.5 splitting a list when one item in the middle goes to another slot
-  - TP-1.7.6 ~~the library's files bundled locally, never loaded from a network~~ Dropped by change 003: pages may load assets from the network, through `assets` and `trustedSources`.
-- TP-1.8 Cost check: config defaults should cover about 90% of blocks, so slot hints stay rare. The legend has a token cap.
 
 ## Parser
 <!-- bf:sec -->
-
-### RF-51
-<!-- bf:req -->
-
-Drop the `ac` cardinality check. Gherkin does not require one When or a Then. An `ac` block still fills a field from a bold Given, When, Then, And, or But label and renders those fields as a `<dl>` with `data-field`, in source order. A block with no When, no Then, or more than one When is not reported. Today RF-06 and RF-17 require one When and at least one Then. `bf export` writes the steps that are present.
-
-### PAR-1 Extra requirement fields
-<!-- bf:req -->
-
-A type's `fields` list can name labels besides `given`, `when`, `then`, `and`, and `but`. Each extra label fills a field the same way a Gherkin label does, renders as a `<dt>` with `data-field`, and is written by `bf export`. A Gherkin label left out of that list is not a field: it is not rendered as a `<dt>`, not exported, and not required. Today `src/document.ts` matches only those five words, and a type that has `fields` is still reported when it has no When or no Then.
 
 ### PAR-2 Spec Kit scenarios
 <!-- bf:req -->
@@ -92,11 +46,6 @@ An approval, a pass or fail answer, and a reviewer note cannot be written to the
 
 ## Product
 <!-- bf:sec -->
-
-### PRD-1 Rename to beautifact
-<!-- bf:req -->
-
-Change the name of this project to beautifact.
 
 ### PRD-2 Is an SDD framework worth using
 <!-- bf:note -->
@@ -188,23 +137,6 @@ Not decided, noted when this was added:
 - SET-2.2 A `javascript:` or `data:` link is written as an `href`. Today the label stays text and the page has no `href` for it.
 - SET-2.3 A `diagram` block's SVG is written as live markup. Today [RF-09](specs.md#L98) writes it as escaped text, so a `<script>` element and an `onclick` attribute from the Markdown never run.
 
-### SET-3 Remove the practice property
-<!-- bf:sec/fold -->
-
-**Done in change `004-themes`, slice 7.**
-
-Remove `practice` from `beautifact/config.json` and the behavior it turns on. A config that still has the key stays usable. The build ignores that key.
-
-- SET-3.1 Drop the default list `must-task`, `task-done-when`, and `removed-reason` in `src/config.ts`.
-- SET-3.2 Stop the three warnings in `src/practice.ts`. Today the page is still written, and the miss is copied to `beautifact/build.log`.
-  - SET-3.2.1 `must-task`: a `req` with class `must` that no `steps` block cites.
-  - SET-3.2.2 `task-done-when`: a `steps` block whose text has no "done when".
-  - SET-3.2.3 `removed-reason`: a `req` under a heading that starts with `REMOVED`, whose text has no word "reason".
-- SET-3.3 Stop the practice prompt. Today `bf hook` prints it, and the parent passes it to a subagent (`src/hook.ts`, `src/prompt.ts`).
-- SET-3.4 Drop these three sentences from both `SKILL.md` files (`src/install-files.ts`). Cite every `.must` requirement from a task. Write "done when" on every task. Give a reason when a requirement is removed.
-- SET-3.5 Keep the skill line for `bf watch add <glob>` when an approval file matches no watch pattern. That line is a separate rule in the same list.
-- SET-3.6 This replaces [INS-7](#ins-7-practice-sentences-in-the-skill). Row REQ-8 in [UI-COMPONENTS-BACKLOG.md](UI-COMPONENTS-BACKLOG.md) is the card flag for the `must-task` gap, so that row goes with this removal.
-
 ### SET-4 Route property
 <!-- bf:req -->
 
@@ -248,12 +180,6 @@ A `route` property in `beautifact/config.json` makes the browser's address bar p
 
 - INS-6.1 A `beautifact/.lock` that cannot be read makes every `bf` command wait forever. Treat it like a lock that is not a regular file: run without a lock and print one warning.
 
-### INS-7 Practice sentences in the skill
-<!-- bf:sec/fold -->
-
-- INS-7.1 The generated skill lists all three practice sentence shapes even when `config.practice` turns a check off. Build the sentences from `config.practice`.
-- INS-7.2 [SET-3](#set-3-remove-the-practice-property) removes `practice` and these sentences, so this item is dropped.
-
 ### INS-8 Standard blocks and keywords
 <!-- bf:req/fold -->
 
@@ -287,16 +213,6 @@ A command and an agent wizard that install a theme. Installing a theme means tak
 
 - INS-12.1 `bf guard` compares paths as text. A symlink, junction, short name, or `\\?\` path can reach `beautifact/` and be allowed. The block only saves tokens.
 - INS-12.2 The OpenCode `allow` rule for `beautifact/themes/*` goes last. It also overrides your own broader `deny` or `ask` rule for that folder.
-
-### INS-13 Faster install
-<!-- bf:req -->
-
-- INS-13.1 `npm install --save-dev git+https://github.com/DaveFellow/beautifact.git` can take several minutes the first time on Windows. It took 2 to 4 minutes on GitHub's Windows machines.
-- INS-13.2 npm downloads every development tool of beautifact, because `dist/` is not in the repository and the `prepare` script has to build it.
-- INS-13.3 Let people install a ready-built package, which has no runtime dependencies. The install must still work from the repository link alone.
-- INS-13.4 Options to compare: a `.tgz` package on each GitHub release, a branch that holds the built `dist/`, or publishing to npm. `package.json` has `"private": true`, which blocks publishing to npm today.
-- INS-13.5 The change also touches `INSTALL.md` (install and update steps), `README.md`, `scripts/check-install.mjs`, and `.github/workflows/install.yml`.
-- INS-13.6 A ready-built package also removes the case where npm blocks the build script and `bf` is not found.
 
 ## Assets
 <!-- bf:sec -->
@@ -333,15 +249,6 @@ A command and an agent wizard that install a theme. Installing a theme means tak
 - THM-2.1 Caching limits rendering work so each block renders at most once per page, but it does not cap output size.
 - THM-2.2 A custom theme that repeats nested content (such as both `{{body}}` and `{{item}}`, or `{{body}}` inside `{{#each items}}`) multiplies page HTML across deeply nested lists (up to 32 levels) and unbounded closed ranges, and can exhaust memory before the per-file error handler catches it.
 - THM-2.3 (Higher priority with closed ranges.) Add a per-page rendered-character cap that stops rendering and reports one `E-` line when exceeded.
-
-### THM-3 Default `ac` and `steps` templates omit non-list content
-<!-- bf:sec/fold -->
-
-**Done in change `004-themes`, slice 7:** both templates write the heading and `{{rest}}`.
-
-- THM-3.1 `themes/default/ac/default.html` and `themes/default/steps/default.html` loop over the first top-level list only.
-- THM-3.2 Headings (such as `#### Scenario:` or `### Tasks`), paragraphs, a second list, and hinted blocks outside that first list are omitted from the rendered page with no report line.
-- THM-3.3 Decide whether to render `{{title}}` and extra content in those default templates (updating any pinned default-theme tests in the same change).
 
 ### THM-4 Reject a literal `:` after a URL-start placeholder
 <!-- bf:req/fold -->
@@ -430,22 +337,3 @@ The AI edits one block by its ID instead of rewriting the Markdown file. Estimat
 - ENG-1.1 A change can rewrite a locked test from an archived change, such as T4.6 from change 001 in change 003. Its entry stays in the archived plan.
 - ENG-1.2 The coverage check reads only the current slice's plan, so it never checks the scenario name of that entry.
 - ENG-1.3 Let the coverage check read rewritten legacy entries, and map a legacy id to a renamed scenario. Change 003 `design.md` D11 lists the first case.
-
-## Rules
-<!-- bf:sec -->
-
-### RUL-1 Third approved script path in `security.md`
-<!-- bf:req -->
-
-- RUL-1.1 `.claude/rules/security.md` approves two ways for script to reach a page: a diagram SVG and config assets.
-- RUL-1.2 Change 003 approves a third: a config type or child tag of `script` or `style`. Its body is the block's rendered Markdown, which runs as script or CSS.
-- RUL-1.3 Add that path to the «Untrusted content» line of `security.md` as approved (change 003, D1). Until then, change 003 `design.md` Security records it.
-- RUL-1.4 A spec-fix step may edit only planning text, so it could not make this edit.
-
-## Acceptance kit
-<!-- bf:sec -->
-
-### KIT-1 Fix arrow in the terminal
-<!-- bf:req -->
-
-`acceptance/slice-02-kit/make-kit.mjs` prints each command's stdout with `cat -v`. That spells `→` as `M-bM-^FM-^R`, so A31 shows `fixed: k7m2 k7m2M-bM-^FM-^Rm1y0` where the line is `fixed: k7m2 k7m2→m1y0`. Print `→` as itself. When the terminal cannot show `→`, print `->`, so A31 reads `fixed: k7m2 k7m2->m1y0`. A69–A72 still check escape bytes, a newline in a file name, and U+202E, and those steps pipe the log through `cat -v` on their own.
