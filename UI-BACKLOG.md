@@ -94,11 +94,6 @@ This new beautifact should also add these diagrams, graphics, and similar elemen
 
 A shell holds a side menu. On a small screen the menu collapses. Each file is a top-level item, and each item opens a foldable submenu of that document's sections.
 
-### USH-2 Framework
-<!-- bf:req -->
-
-A framework creates the UI elements. The shell is part of that framework, not a separate page.
-
 ## Routes
 <!-- bf:sec -->
 
@@ -209,18 +204,8 @@ Live task progress.
 
 Version picker with diff view.
 
-### RF-42
-<!-- bf:req/compact -->
-
-Print shows everything expanded.
-
 ## Diagrams
 <!-- bf:sec -->
-
-### RF-44
-<!-- bf:req/compact -->
-
-Diagram rendering (Mermaid or vector), at build time or in the browser.
 
 ### UDG-1 Diagram node reference
 <!-- bf:req -->
