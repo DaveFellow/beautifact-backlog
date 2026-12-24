@@ -6,7 +6,7 @@ Not in v1. Moved from `specs.md`. UI items are in `UI-BACKLOG.md`. Decided behav
 ## What to check
 <!-- bf:note/check -->
 
-- Not decided: whether an SDD framework is worth using, a `history` cap in `beautifact/config.json`, and the format of the history redesign (fewer files). A one-file-per-block layout is sketched under the first.
+- Not decided: whether an SDD framework is worth using, and the format of the history redesign (fewer files). A one-file-per-block layout is sketched under the first.
 - A named check in `beautifact/config.json` can be turned off. Unnamed checks stay as they are in v1.
 
 ## Parser
@@ -72,7 +72,7 @@ The hint stays where it is today: the first line under the heading. Joining file
 
 Build joins the listed files into one page, `beautifact/docs/specs/login.html`, and one history version for the area. The block files stay the bytes the agent edits. Per-block history is git. Tool history stays the joined page. A write to `k7m2.md` rebuilds that area page. Building one block file still writes that file's own page, so one block can be previewed.
 
-The file name is the id. The hint repeats it. A mismatch is reported and not rewritten. A new block is a new file, which `bf identify` may name. That replaces «Patch by ID» for this layout: the agent writes `k7m2.md` and does not rewrite the area. «Patch by ID» stays for a single-file spec.
+The file name is the id. The hint repeats it. A mismatch is reported and not rewritten. A new block is a new file, which `bf identify` may name. That replaces `bf patch` for this layout: the agent writes `k7m2.md` and does not rewrite the area. `bf patch` stays for a single-file spec.
 
 Citations stay `^`, `~`, and `>`. Lint already resolves an id across watched files, so a scenario file can cite a requirement file with no new mark.
 
@@ -118,15 +118,10 @@ Not decided, noted when this was added:
 <!-- bf:question/quick -->
 
 - HIS-1.5 Whether an `A` line goes before or after its `line` number.
-- HIS-1.6 The [history version cap](#set-1-history-version-cap) would drop index 0, which every later version needs.
+- HIS-1.6 The `history` limit in `beautifact/config.json` would drop index 0, which every later version needs.
 
 ## Settings
 <!-- bf:sec -->
-
-### SET-1 History version cap
-<!-- bf:req -->
-
-`bf build` appends `beautifact/history/<source>/vNNNN.md` and the matching `.html` with no cap ([RF-19](specs.md#L115)). The `v0001` numbering does not stop at `v9999`. Add a `history` number in `beautifact/config.json`: how many versions to keep per source. The next build drops the oldest above that number. The number is not chosen yet.
 
 ### SET-2 Safety checks can be turned off
 <!-- bf:req -->
@@ -137,53 +132,8 @@ Not decided, noted when this was added:
 - SET-2.2 A `javascript:` or `data:` link is written as an `href`. Today the label stays text and the page has no `href` for it.
 - SET-2.3 A `diagram` block's SVG is written as live markup. Today [RF-09](specs.md#L98) writes it as escaped text, so a `<script>` element and an `onclick` attribute from the Markdown never run.
 
-### SET-4 Route property
-<!-- bf:req -->
-
-A `route` property in `beautifact/config.json` makes the browser's address bar point to a page in a cleaner way. Today a page opens through its file path under `beautifact/`.
-
-- SET-4.1 Not decided: the URL shape, and whether it needs a small local server or only a different file layout.
-
 ## Install
 <!-- bf:sec -->
-
-### INS-1 Theme descriptions in the skill file
-<!-- bf:req/fold -->
-
-`bf init` copies type names, variation names, and their descriptions from the theme into both `beautifact` `SKILL.md` files. Names must match `^[a-z][a-z0-9-]*$` since change `004-themes`. Hidden characters and line breaks are removed from a description, but its text and length are not limited, so a theme you did not write can give your agent instructions. Decide whether to cap the length. Also remove U+1BCA0–U+1BCA3 and U+FFF0–U+FFF8, and make the `beautifact-themes` skill say that a handler must check its `data-*` values. Found by the security audits of 001 slice 4 and 004 slice 7.
-
-### INS-2 Hook command
-<!-- bf:req/fold -->
-
-- INS-2.1 Check whether `npx --no-install bf` runs a global `bf` when the project has none. If it does, point the hook at the project's own copy.
-
-### INS-3 Safer writes
-<!-- bf:req/fold -->
-
-- INS-3.1 Write init targets so that a file swapped after the check cannot redirect the write.
-  - INS-3.1.1 Since change `004-themes`, a missing target is created only if it still does not exist. On Windows that may still follow a dangling symlink, and a parent folder swapped for a link is followed on any system. Narrow the comment in `src/install-files.ts` too.
-  - INS-3.1.2 Since change `006-skill-modules`, `bf init` also deletes the skills of a dropped agent. A parent folder swapped for a link after the check could redirect the delete to a `beautifact*/SKILL.md` outside the project.
-- INS-3.2 Parse an edited settings file again before writing it.
-
-### INS-4 Piped answers
-<!-- bf:req/fold -->
-
-- INS-4.1 Limit the size and the wait of the answers `bf init` reads from a pipe.
-
-### INS-5 Junction test
-<!-- bf:req/fold -->
-
-- INS-5.1 Add a test where `.claude` is a Windows junction to a folder outside the project, and `bf init` leaves it unwritten.
-
-### INS-6 Unreadable lock
-<!-- bf:req/fold -->
-
-- INS-6.1 A `beautifact/.lock` that cannot be read makes every `bf` command wait forever. Treat it like a lock that is not a regular file: run without a lock and print one warning.
-
-### INS-8 Standard blocks and keywords
-<!-- bf:req/fold -->
-
-The setup should indicate to the agent to use standard beautifact-friendly blocks and keywords.
 
 ### INS-9 Install helper for design systems
 <!-- bf:req/fold -->
@@ -203,86 +153,23 @@ A command and an agent wizard that install a theme. Installing a theme means tak
 - INS-10.2 It writes a `default.html` and the variations for each block type, with descriptions that tell the agent where each one works best.
 - INS-10.3 It may build on [INS-9](#ins-9-install-helper-for-design-systems) to add the library's files to `assets` and its origins to `trustedSources`.
 
-### INS-11 Skills from before the agent choice
-<!-- bf:req/fold -->
-
-- INS-11.1 A project installed before change `006-skill-modules` has no saved `agents`. There, `bf init --agents codex` leaves the old skills under `.claude/skills/` and `.cursor/skills/` in place and says nothing about them.
-
 ### INS-12 Read block limits
 <!-- bf:note/warning -->
 
 - INS-12.1 `bf guard` compares paths as text. A symlink, junction, short name, or `\\?\` path can reach `beautifact/` and be allowed. The block only saves tokens.
 - INS-12.2 The OpenCode `allow` rule for `beautifact/themes/*` goes last. It also overrides your own broader `deny` or `ask` rule for that folder.
 
-## Assets
-<!-- bf:sec -->
-
-### AST-1 Trusted sources filter reads every URL attribute
+### INS-13 Check the copy that installDir names
 <!-- bf:req -->
 
-- AST-1.1 The build-time `trustedSources` filter reads only the `src` or `href` of an asset entry. Change 003 `design.md` Security records this limit.
-- AST-1.2 Other URL attributes, such as `imagesrcset` on a `<link>`, are written without a check. The Content-Security-Policy still blocks an untrusted origin in the browser.
-- AST-1.3 Check every URL attribute of the entry against the list, and skip the entry with one warning line when one is untrusted.
-
-### AST-2 Policy limits where page data goes
-<!-- bf:req -->
-
-- AST-2.1 A restrictive `trustedSources` policy holds only `default-src`. It limits where files load from, not where page data can be sent. Change 003 `design.md` Security records this limit.
-- AST-2.2 A live SVG or a configured asset can post a form to any origin, or add a `<base>` that points at any origin.
-- AST-2.3 Add `base-uri 'self'; form-action 'self'` to the policy. Neither breaks live SVG, Mermaid, or a module script.
-- AST-2.4 Change 003, slice 2, locked six tests that pin a policy with exactly one directive: T6.1, T6.2, T6.4, T6.5, T6.6, and T8.7. The change that adds the directives must update them.
-- AST-2.5 No Content-Security-Policy directive limits navigation, so script in a page can still move it to any origin.
+- INS-13.1 The hooks run whatever `dist/bin.js` is in the folder `installDir` names. A cloned project can name its own folder, and `bf init` writes the hook without showing the path.
+- INS-13.2 In `bf init`, compare the files in `dist/`, and the `parse5` and `entities` it loads, with those of the running `bf`. Use the folder when they match.
+- INS-13.3 When they differ, show the full path and ask. Without a terminal, or with `--yes`, require `--allow-install-dir`, else use the project's own copy.
+- INS-13.4 A hash in `config.json` does not help, because whoever writes the path also writes the hash.
+- INS-13.5 Known limit: the check runs at `bf init` only, so a file changed by a later commit is not caught.
 
 ## Themes
 <!-- bf:sec -->
-
-### THM-1 CSS context validation in theme templates
-<!-- bf:req/fold -->
-
-- THM-1.1 HTML escaping inside `<style>` elements and `style` attributes leaves CSS syntax (`;`, `{`, `}`, `url(...)`) intact.
-- THM-1.2 Untrusted hint values interpolated directly into CSS can inject CSS rules or external URLs when `trustedSources` is `["*"]`.
-- THM-1.3 Consider adding strict CSS-token validation or escaping for style contexts, while guiding themes toward `data-*` attributes and static CSS selectors.
-
-### THM-2 Cap rendered page output size
-<!-- bf:req/fold -->
-
-- THM-2.1 Caching limits rendering work so each block renders at most once per page, but it does not cap output size.
-- THM-2.2 A custom theme that repeats nested content (such as both `{{body}}` and `{{item}}`, or `{{body}}` inside `{{#each items}}`) multiplies page HTML across deeply nested lists (up to 32 levels) and unbounded closed ranges, and can exhaust memory before the per-file error handler catches it.
-- THM-2.3 (Higher priority with closed ranges.) Add a per-page rendered-character cap that stops rendering and reports one `E-` line when exceeded.
-
-### THM-4 Reject a literal `:` after a URL-start placeholder
-<!-- bf:req/fold -->
-
-- THM-4.1 The URL attribute guard checks each placeholder on its own before the first literal text, so a literal `:` immediately after a URL-start placeholder slips past it.
-- THM-4.2 With `<a href="{{slot.scheme}}://{{slot.host}}">`, values like `javascript` and `%0aalert(1)` pass individually and render `href="javascript://%0aalert(1)"`, which runs on click. Variables and items share this gap.
-- THM-4.3 In a URL attribute, report a template error when a literal `:` follows a placeholder with no literal `/`, `?`, or `#` between them, and document it beside `decisions/themes.md` D14.
-
-### THM-5 Add `fast-check` template security fuzzing
-<!-- bf:req/fold -->
-
-- THM-5.1 Manual audit rounds catch one malformed HTML tag quirk at a time in the template scanner (`src/template.ts`).
-- THM-5.2 Add a `fast-check` property test that generates randomized tag, condition, quote, whitespace, and placeholder templates and asserts that untrusted values never create extra attributes, disallowed URL schemes, `on*`/`srcdoc` attributes, or extra elements.
-- THM-5.3 Optionally pair the fuzzer with a dev-only HTML5 parser oracle (such as `parse5` in `devDependencies`) to check browser parsing parity in one run.
-
-### THM-6 Reconsider a spec-compliant HTML5 parser for templates
-<!-- bf:req/fold -->
-
-- THM-6.1 `src/template.ts` uses a zero-dependency allow-list tag scanner to match `.claude/rules/architecture.md`, which keeps runtime dependencies at zero.
-- THM-6.2 Reconsider replacing that scanner with a spec-compliant runtime HTML5 parser (such as `parse5`) in a later change if runtime dependencies are opened up.
-
-### THM-7 Cap or flatten deeply nested closing-hint rendering
-<!-- bf:req/fold -->
-
-- THM-7.1 Each nesting level joins its children's full HTML into a new string (`src/render.ts`, `src/template.ts`), so CPU time grows with depth × page size when a level has more than one part (as the default `req` and `sec` templates do).
-- THM-7.2 Retained memory stays linear after the Slice 5 cache eviction fix, but a hostile source near the 5 MB cap with over 100,000 closed ranges can slow `bf build` locally because closed ranges nest to any depth without a depth cap.
-- THM-7.3 Collect output parts into one shared array, or add a named closing-hint nesting depth cap (above the 1,000 levels tested) that reports one line when exceeded.
-
-### THM-8 Put the build's head items before an early shell script
-<!-- bf:req/fold -->
-
-- THM-8.1 In a `theme.html` with a `<script>` before its `<head>`, or before `<body>` when it has no `<head>`, that script runs before the event script and the Content-Security-Policy.
-- THM-8.2 Such a script fails if it calls `beautifact.on` straight away. Adding a `<head>` around it fixes the theme.
-- THM-8.3 Move the insert point (`shellInsert` in `src/render.ts`) before the first element that a browser places in the head.
 
 ### THM-9 Limit handler names that come from hints
 <!-- bf:req/fold -->
@@ -294,39 +181,14 @@ A command and an agent wizard that install a theme. Installing a theme means tak
 ## Local server
 <!-- bf:sec -->
 
-### SRV-1 Script in a served page can read the other files
-<!-- bf:note/warning -->
-
-- SRV-1.1 Under `bf serve`, every file shares one address, such as `http://127.0.0.1:9562`. Script in one page can read the other pages, the history, and the config.
-- SRV-1.2 A page gets a policy only when `trustedSources` lists specific origins. That policy always allows the page's own address, so it does not stop these reads.
-- SRV-1.3 The policy blocks a `fetch` to an origin outside the list. A form (AST-2.3) or a move to another page (AST-2.5) can still carry the data out.
-- SRV-1.4 Change 004 accepts this limit. Its advice is to set `trustedSources`, and to serve only pages whose diagrams, theme, and libraries you trust.
-- SRV-1.5 A `sandbox` policy would isolate each page, but it breaks module scripts, which are the reason for `bf serve`.
-
-### SRV-2 Other users of the computer can reach the server
-<!-- bf:note/warning -->
-
-- SRV-2.1 `bf serve` listens on `127.0.0.1`, which every user and program on the same computer can reach while it runs.
-- SRV-2.2 They can read `beautifact/` that way, even when its file permissions deny them. Change 004 accepts this limit.
-
 ### SRV-3 Harden the server
 <!-- bf:req -->
 
 The security audit of change 004 found no exploit in these points:
 
-- SRV-3.1 A file swapped for a symlink between the check and the read is served. Open the file once, and compare its real path with `beautifact/`.
-- SRV-3.2 `linkedPart` in `src/files.ts` reads every `lstat` error as "no symlink", and does not see a Windows folder mounted by volume id.
+- SRV-3.2 `linkedPart` in `src/files.ts` does not see a Windows folder mounted by volume id.
 - SRV-3.3 Each `GET` reads the whole file into memory, with no size cap and no connection limit.
-- SRV-3.4 A website can embed a served file, and so learn whether a path exists. It cannot read a page's text. Send `Cross-Origin-Resource-Policy: same-origin` and `X-Content-Type-Options: nosniff`.
 - SRV-3.5 An error after the headers were sent would stop the server. No request reaches that today, but streaming would.
-
-## Editing
-<!-- bf:sec -->
-
-### EDT-1 Patch by ID
-<!-- bf:req -->
-
-The AI edits one block by its ID instead of rewriting the Markdown file. Estimate: −58% tokens per one-block edit. After v1.
 
 ## TDD engine
 <!-- bf:sec -->
